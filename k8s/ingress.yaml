@@ -3,15 +3,12 @@ kind: Ingress
 metadata:
   name: ollive
   namespace: ollive
-  annotations:
-    nginx.ingress.kubernetes.io/rewrite-target: /
-    nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
-    nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
+
 spec:
-  ingressClassName: nginx
+  ingressClassName: traefik
+
   rules:
-    - host: ollive.local
-      http:
+    - http:
         paths:
           - path: /
             pathType: Prefix
